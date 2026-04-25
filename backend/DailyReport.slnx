@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="DailyReport.Api/DailyReport.Api.csproj" />
+  <Project Path="DailyReport.Application/DailyReport.Application.csproj" />
+  <Project Path="DailyReport.Domain/DailyReport.Domain.csproj" />
+  <Project Path="DailyReport.Infrastructure/DailyReport.Infrastructure.csproj" />
+</Solution>

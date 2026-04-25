@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: daily_report
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: dev
+    ports:
+      - "5142:5142"
+    environment:
+      ConnectionStrings__DefaultConnection: "Host=db;Port=5432;Database=daily_report;Username=postgres;Password=postgres"
+      ASPNETCORE_ENVIRONMENT: Development
+    volumes:
+      - ./backend:/app
+      - /app/DailyReport.Api/bin
+      - /app/DailyReport.Api/obj
+      - /app/DailyReport.Application/bin
+      - /app/DailyReport.Application/obj
+      - /app/DailyReport.Domain/bin
+      - /app/DailyReport.Domain/obj
+      - /app/DailyReport.Infrastructure/bin
+      - /app/DailyReport.Infrastructure/obj
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
